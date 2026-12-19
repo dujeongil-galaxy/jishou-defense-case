@@ -132,21 +132,30 @@
   }
   .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
 
-  /* ===== 顶部导航（sticky，不使用 fixed） ===== */
+  /* ===== 顶部导航（sticky；宽屏脱离 760px 正文栏，通栏铺开） ===== */
   .topnav{
     position:sticky;top:0;z-index:50;
     background:var(--paper);border-bottom:1px solid var(--line);
   }
-  .nav-inner{display:flex;align-items:center;gap:18px;padding:14px 20px;}
+  .nav-inner{
+    display:flex;align-items:center;gap:28px;
+    width:100%;max-width:none;margin:0;
+    padding:14px clamp(20px,3.2vw,56px);
+  }
   .brand{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;}
   .brand span{color:var(--accent);}
-  .nav-links{display:flex;gap:16px;flex:1;min-width:0;overflow:visible;}
+  .nav-links{
+    display:flex;align-items:center;gap:20px;flex:1;min-width:0;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none;}
   .nav-links a{
     font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;
     padding:4px 2px;border-bottom:2px solid transparent;
   }
   .nav-links a:hover{color:var(--ink);border-bottom-color:var(--accent);}
   .nav-cta{
+    flex:0 0 auto;margin-left:auto;
     font-size:13px;text-decoration:none;color:#fff;background:var(--ink);
     padding:7px 14px;border-radius:8px;white-space:nowrap;
   }
@@ -234,26 +243,87 @@
   body #friend-links{max-width:800px;margin:8px auto 16px;padding-left:20px;padding-right:20px;}
 
 
-  /* ===== 语言切换 ===== */
-  .lang-switch{position:relative;margin-left:4px;}
-  .lang-btn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;line-height:1;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;}
-  .lang-btn:hover{border-color:var(--accent);color:var(--accent);}
-  .lang-caret{font-size:9px;opacity:.7;}
-  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:112px;display:none;flex-direction:column;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.12);z-index:60;}
-  .lang-menu a{font-size:13px;line-height:1.2;padding:7px 10px;border-radius:7px;color:var(--muted);text-decoration:none;white-space:nowrap;}
-  .lang-menu a:hover{background:rgba(0,0,0,.04);color:var(--ink);}
-  .lang-menu a.active{color:#fff;background:var(--accent);}
-  .lang-switch.open .lang-menu{display:flex;}
-  .lang-switch.open .lang-btn{border-color:var(--accent);color:var(--accent);}
+  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤720px）折叠为下拉 ===== */
+  .lang-switch{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
+  .lang-switch::before{content:"";width:1px;height:14px;background:var(--line);}
+  .lang-btn{display:none;}
+  .lang-caret{display:none;}
+  .lang-menu{
+    position:static;display:flex;flex-direction:row;align-items:center;gap:12px;
+    min-width:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;
+  }
+  .lang-menu a{
+    font-size:13px;line-height:1.2;padding:3px 1px;border-radius:0;
+    color:var(--muted);text-decoration:none;white-space:nowrap;
+    border-bottom:2px solid transparent;
+  }
+  .lang-menu a:hover{background:none;color:var(--ink);border-bottom-color:var(--line);}
+  .lang-menu a.active{background:none;color:var(--ink);font-weight:600;border-bottom-color:var(--accent);}
+
+  @media (max-width:1080px){
+    .nav-inner{gap:18px;}
+    .nav-links{gap:12px;}
+    .nav-links a{font-size:13px;}
+    .lang-switch{gap:9px;}
+    .lang-menu{gap:9px;}
+  }
+
+  @media (max-width:960px){
+    .nav-inner{gap:14px;}
+    .nav-links{gap:10px;}
+    .nav-links a{font-size:13px;}
+    .lang-switch{gap:8px;}
+    .lang-menu{gap:8px;}
+    .lang-menu a{font-size:12px;}
+  }
+
+  @media (max-width:900px){
+    .nav-inner{gap:8px;}
+    .nav-links{gap:8px;}
+    .nav-links a{font-size:12px;}
+    .brand{font-size:15px;}
+    .lang-switch{gap:6px;}
+    .lang-menu{gap:6px;}
+  }
+
+  @media (max-width:900px){
+    .lang-switch{position:relative;display:block;flex:0 0 auto;}
+    .lang-switch::before{display:none;}
+    .lang-btn{
+      display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;line-height:1;
+      color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;
+      padding:6px 10px;cursor:pointer;white-space:nowrap;
+    }
+    .lang-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .lang-caret{display:inline;font-size:9px;opacity:.7;}
+    .lang-menu{
+      position:absolute;right:0;top:calc(100% + 8px);min-width:112px;
+      display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px;
+      background:var(--paper);border:1px solid var(--line);border-radius:10px;
+      box-shadow:0 10px 24px rgba(0,0,0,.12);z-index:60;
+    }
+    .lang-menu a{font-size:13px;padding:7px 10px;border:0;border-radius:7px;}
+    .lang-menu a:hover{background:rgba(0,0,0,.04);color:var(--ink);}
+    .lang-menu a.active{color:#fff;background:var(--accent);font-weight:400;}
+    .lang-switch.open .lang-menu{display:flex;}
+    .lang-switch.open .lang-btn{border-color:var(--accent);color:var(--accent);}
+  }
   footer{padding:28px 0 48px;font-size:12px;color:var(--muted);}
   footer p{margin-top:6px;}
+
+  @media (max-width:760px){
+    .nav-links{gap:5px;}
+    .nav-links a{font-size:12px;}
+  }
 
   @media (max-width:600px){
     h1{font-size:23px;}
     .wrap{padding:0 16px;}
-    .nav-inner{gap:10px;padding:12px 16px;}
-    .nav-links{gap:12px;overflow-x:auto;}
+    .nav-inner{gap:8px;padding:12px 16px;}
+    .nav-links{gap:6px;overflow-x:auto;}
+    .nav-links{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);}
     .nav-cta{display:none;}
+    .brand{flex:0 1 auto;min-width:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;}
   }
 </style>
 </head>
@@ -261,7 +331,7 @@
 
 <!-- ===== 导航栏 ===== -->
 <nav class="topnav">
-  <div class="wrap nav-inner">
+  <div class="nav-inner">
     <a class="brand" href="#top">Jishou<span>Self-Defense Case</span></a>
     <div class="nav-links">
       <a href="#summary">Overview</a>
