@@ -130,17 +130,19 @@
     font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     background:var(--paper);color:var(--ink);line-height:1.75;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+  /* ===== 统一内容列：导航与正文共用同一居中容器 ===== */
+  :root{--shell-w:1140px;--shell-p:clamp(20px,3vw,40px);}
+  .wrap{max-width:var(--shell-w);margin:0 auto;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
-  /* ===== 顶部导航（sticky；宽屏脱离 760px 正文栏，通栏铺开） ===== */
+  /* ===== 顶部导航（sticky；与正文共用同一居中内容列，不通栏） ===== */
   .topnav{
     position:sticky;top:0;z-index:50;
     background:var(--paper);border-bottom:1px solid var(--line);
   }
   .nav-inner{
     display:flex;align-items:center;gap:28px;
-    width:100%;max-width:none;margin:0;
-    padding:14px clamp(20px,3.2vw,56px);
+    width:100%;max-width:var(--shell-w);margin:0 auto;
+    padding:14px var(--shell-p);
   }
   .brand{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;}
   .brand span{color:var(--accent);}
@@ -240,10 +242,10 @@
   .about-meta a:hover{border-color:var(--accent);color:var(--accent);}
 
   /* ===== 友链区块：与正文同宽居中 ===== */
-  body #friend-links{max-width:800px;margin:8px auto 16px;padding-left:20px;padding-right:20px;}
+  body #friend-links{max-width:var(--shell-w);margin:8px auto 16px;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
 
-  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤720px）折叠为下拉 ===== */
+  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤900px）折叠为下拉 ===== */
   .lang-switch{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
   .lang-switch::before{content:"";width:1px;height:14px;background:var(--line);}
   .lang-btn{display:none;}
@@ -450,37 +452,41 @@
   </div>
 </section>
   <section id="faq">
-    <h2>よくある質問</h2>
-    <div class="faq-list">
-      <div class="faq-item">
-        <h3>シャオジアンはなぜ正当防衛と認定されたのですか？</h3>
-        <p>公開報道によると、彼はトイレで10人以上に囲まれ継続的に殴られながらナイフで反撃した。侵害は現に進行中で、双方の力の差は大きく、反撃の目的は不法な侵害を止めることだった。検察院は最終的に正当防衛と認定して刑事責任を問わず、裁判所が無罪を言い渡した。</p>
-      </div>
-      <div class="faq-item">
-        <h3>336日間の拘束の末に無罪となりましたが、その後賠償はありましたか？</h3>
-        <p>本ページは公開報道で確認できる情報のみを整理しています。すなわち無罪判決と検察院の謝罪の公告です。国家賠償の請求の有無や金額などの詳細は、権威ある公開発表が確認できないため、推測せず、公式発表に従います。</p>
-      </div>
-      <div class="faq-item">
-        <h3>いじめの被害者は、今どのように証拠を残し権利を守るべきですか？</h3>
-        <p>公開情報で繰り返し示されているのは、まず警察に通報し受理記録を残すこと、速やかに受診して診断書を保管すること、防犯カメラ映像やチャット記録を保存すること、学校への相談経過を書面で残すこと、必要に応じて法律扶助を申請することです。個別の案件は専門の弁護士にご相談ください。</p>
-      </div>
-      <div class="faq-item">
-        <h3>このページの『Evil School』はどんなゲームですか？</h3>
-        <p>いじめをテーマにした実写（FMV）のインタラクティブ・ナラティブゲームで、2026年8月13日発売、簡体字中国語に対応しています。本ページの実際の事件とは系列・翻案の関係はなく、題材が近いという理由で紹介しています。</p>
+    <div class="wrap">
+      <h2>よくある質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>シャオジアンはなぜ正当防衛と認定されたのですか？</h3>
+          <p>公開報道によると、彼はトイレで10人以上に囲まれ継続的に殴られながらナイフで反撃した。侵害は現に進行中で、双方の力の差は大きく、反撃の目的は不法な侵害を止めることだった。検察院は最終的に正当防衛と認定して刑事責任を問わず、裁判所が無罪を言い渡した。</p>
+        </div>
+        <div class="faq-item">
+          <h3>336日間の拘束の末に無罪となりましたが、その後賠償はありましたか？</h3>
+          <p>本ページは公開報道で確認できる情報のみを整理しています。すなわち無罪判決と検察院の謝罪の公告です。国家賠償の請求の有無や金額などの詳細は、権威ある公開発表が確認できないため、推測せず、公式発表に従います。</p>
+        </div>
+        <div class="faq-item">
+          <h3>いじめの被害者は、今どのように証拠を残し権利を守るべきですか？</h3>
+          <p>公開情報で繰り返し示されているのは、まず警察に通報し受理記録を残すこと、速やかに受診して診断書を保管すること、防犯カメラ映像やチャット記録を保存すること、学校への相談経過を書面で残すこと、必要に応じて法律扶助を申請することです。個別の案件は専門の弁護士にご相談ください。</p>
+        </div>
+        <div class="faq-item">
+          <h3>このページの『Evil School』はどんなゲームですか？</h3>
+          <p>いじめをテーマにした実写（FMV）のインタラクティブ・ナラティブゲームで、2026年8月13日発売、簡体字中国語に対応しています。本ページの実際の事件とは系列・翻案の関係はなく、題材が近いという理由で紹介しています。</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="about">
-    <h2>このサイトについて</h2>
-    <div class="about-card">
-      <p>公開報道された事件を「概要 — 年表 — 出典 — 関連題材」の4部構成で整理したシングルページです。初めて知る人が経緯を素早く理解でき、細部を確認したい人が戻ってこられるようにしています。</p>
-      <p>内容は公開された短編動画のキャプションと公開報道に基づきます。元動画の転載は行わず、司法機関の判断を代替しません。人名は仮名とし、事実の細部は公式発表と裁判所の判断に従います。本ページは法的助言ではなく、いずれの当事者への評価でもありません。</p>
-      <p>あなたや身近な人がいじめに遭っている場合は、まず警察に通報し、証拠を保存し、学校と保護者の正式な介入を求めてください。本ページに整理した公開情報は参考であり、専門的な法律相談の代替にはなりません。</p>
-      <div class="about-meta">
-        <span>最終更新：2026-12-19</span>
-        <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">運営者の他のプロジェクト</a>
-        <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">サイトホーム</a>
+    <div class="wrap">
+      <h2>このサイトについて</h2>
+      <div class="about-card">
+        <p>公開報道された事件を「概要 — 年表 — 出典 — 関連題材」の4部構成で整理したシングルページです。初めて知る人が経緯を素早く理解でき、細部を確認したい人が戻ってこられるようにしています。</p>
+        <p>内容は公開された短編動画のキャプションと公開報道に基づきます。元動画の転載は行わず、司法機関の判断を代替しません。人名は仮名とし、事実の細部は公式発表と裁判所の判断に従います。本ページは法的助言ではなく、いずれの当事者への評価でもありません。</p>
+        <p>あなたや身近な人がいじめに遭っている場合は、まず警察に通報し、証拠を保存し、学校と保護者の正式な介入を求めてください。本ページに整理した公開情報は参考であり、専門的な法律相談の代替にはなりません。</p>
+        <div class="about-meta">
+          <span>最終更新：2026-12-19</span>
+          <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">運営者の他のプロジェクト</a>
+          <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">サイトホーム</a>
+        </div>
       </div>
     </div>
   </section>
@@ -488,7 +494,7 @@
   <!-- FLN-CARDS:START -->
 
 <style id="friend-links-cards">
-#friend-links{max-width:1000px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links{max-width:var(--shell-w);margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
 #friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
 #friend-links .src-btn{display:inline-block;margin:0 0 14px;padding:7px 15px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;text-decoration:none;transition:.18s}
 #friend-links .src-btn:hover{background:#d1fae5;transform:translateY(-1px)}
@@ -505,6 +511,7 @@
 #friend-links .fl-cat:first-of-type{margin-top:0}
 #friend-links .fl-cat em{font-style:normal;color:#94a3b8;font-size:11px;font-weight:600;margin-left:6px}
 #friend-links .fl-cat:target{background:#ecfdf5;border-left-color:#059669}
+@media (max-width:600px){body #friend-links{padding-left:16px;padding-right:16px}}
 #friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
 #friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
 #friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}

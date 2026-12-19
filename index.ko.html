@@ -130,17 +130,19 @@
     font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     background:var(--paper);color:var(--ink);line-height:1.75;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+  /* ===== 统一内容列：导航与正文共用同一居中容器 ===== */
+  :root{--shell-w:1140px;--shell-p:clamp(20px,3vw,40px);}
+  .wrap{max-width:var(--shell-w);margin:0 auto;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
-  /* ===== 顶部导航（sticky；宽屏脱离 760px 正文栏，通栏铺开） ===== */
+  /* ===== 顶部导航（sticky；与正文共用同一居中内容列，不通栏） ===== */
   .topnav{
     position:sticky;top:0;z-index:50;
     background:var(--paper);border-bottom:1px solid var(--line);
   }
   .nav-inner{
     display:flex;align-items:center;gap:28px;
-    width:100%;max-width:none;margin:0;
-    padding:14px clamp(20px,3.2vw,56px);
+    width:100%;max-width:var(--shell-w);margin:0 auto;
+    padding:14px var(--shell-p);
   }
   .brand{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;}
   .brand span{color:var(--accent);}
@@ -240,10 +242,10 @@
   .about-meta a:hover{border-color:var(--accent);color:var(--accent);}
 
   /* ===== 友链区块：与正文同宽居中 ===== */
-  body #friend-links{max-width:800px;margin:8px auto 16px;padding-left:20px;padding-right:20px;}
+  body #friend-links{max-width:var(--shell-w);margin:8px auto 16px;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
 
-  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤720px）折叠为下拉 ===== */
+  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤900px）折叠为下拉 ===== */
   .lang-switch{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
   .lang-switch::before{content:"";width:1px;height:14px;background:var(--line);}
   .lang-btn{display:none;}
@@ -450,37 +452,41 @@
   </div>
 </section>
   <section id="faq">
-    <h2>자주 묻는 질문</h2>
-    <div class="faq-list">
-      <div class="faq-item">
-        <h3>샤오장은 왜 정당방위로 인정되었나요?</h3>
-        <p>공개 보도에 따르면 그는 화장실에서 10여 명에게 둘러싸여 계속 폭행당하는 상황에서 칼로 반격했다. 침해가 진행 중이었고 힘의 차이가 매우 컸으며 반격의 목적은 위법한 침해를 멈추는 것이었다. 검찰은 결국 정당방위로 인정해 형사책임을 지지 않게 했고 법원이 무죄를 선고했다.</p>
-      </div>
-      <div class="faq-item">
-        <h3>336일 구금 후 무죄가 되었는데 이후 배상이 있었나요?</h3>
-        <p>이 페이지는 공개 보도에서 확인되는 정보만 정리합니다. 즉 무죄 판결과 검찰의 사과 공고입니다. 국가배상 청구 여부와 금액 등 세부 사항은 권위 있는 공개 발표가 확인되지 않아 추측하지 않으며 공식 발표를 따릅니다.</p>
-      </div>
-      <div class="faq-item">
-        <h3>교내 괴롭힘 피해자는 지금 어떻게 증거를 남기고 권리를 구제받아야 하나요?</h3>
-        <p>공개 자료에서 반복되는 방법은 먼저 경찰에 신고하고 접수 기록을 남기기, 즉시 진료와 상해 진단서 보관, CCTV 영상과 채팅 기록 보존, 학교에 알린 과정을 서면으로 남기기, 필요하면 법률 구조 신청입니다. 개별 사안은 전문 변호사와 상담하세요.</p>
-      </div>
-      <div class="faq-item">
-        <h3>이 페이지의 《Evil School》은 어떤 게임인가요?</h3>
-        <p>괴롭힘을 소재로 한 실사(FMV) 인터랙티브 내러티브 게임으로 2026년 8월 13일 출시되었고 중국어 간체를 지원합니다. 이 페이지의 실제 사건과 계열 또는 각색 관계가 없으며 소재가 비슷해 소개하는 것입니다.</p>
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>샤오장은 왜 정당방위로 인정되었나요?</h3>
+          <p>공개 보도에 따르면 그는 화장실에서 10여 명에게 둘러싸여 계속 폭행당하는 상황에서 칼로 반격했다. 침해가 진행 중이었고 힘의 차이가 매우 컸으며 반격의 목적은 위법한 침해를 멈추는 것이었다. 검찰은 결국 정당방위로 인정해 형사책임을 지지 않게 했고 법원이 무죄를 선고했다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>336일 구금 후 무죄가 되었는데 이후 배상이 있었나요?</h3>
+          <p>이 페이지는 공개 보도에서 확인되는 정보만 정리합니다. 즉 무죄 판결과 검찰의 사과 공고입니다. 국가배상 청구 여부와 금액 등 세부 사항은 권위 있는 공개 발표가 확인되지 않아 추측하지 않으며 공식 발표를 따릅니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>교내 괴롭힘 피해자는 지금 어떻게 증거를 남기고 권리를 구제받아야 하나요?</h3>
+          <p>공개 자료에서 반복되는 방법은 먼저 경찰에 신고하고 접수 기록을 남기기, 즉시 진료와 상해 진단서 보관, CCTV 영상과 채팅 기록 보존, 학교에 알린 과정을 서면으로 남기기, 필요하면 법률 구조 신청입니다. 개별 사안은 전문 변호사와 상담하세요.</p>
+        </div>
+        <div class="faq-item">
+          <h3>이 페이지의 《Evil School》은 어떤 게임인가요?</h3>
+          <p>괴롭힘을 소재로 한 실사(FMV) 인터랙티브 내러티브 게임으로 2026년 8월 13일 출시되었고 중국어 간체를 지원합니다. 이 페이지의 실제 사건과 계열 또는 각색 관계가 없으며 소재가 비슷해 소개하는 것입니다.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="about">
-    <h2>사이트 소개</h2>
-    <div class="about-card">
-      <p>공개 보도된 사건을 '개요 — 연표 — 원출처 — 관련 소재' 네 부분으로 정리한 단일 페이지입니다. 처음 접하는 사람이 경과를 빠르게 이해하고, 세부를 확인하려는 사람이 다시 찾아볼 수 있게 했습니다.</p>
-      <p>내용은 공개된 짧은 영상 캡션과 공개 보도를 바탕으로 합니다. 원본 영상을 재업로드하지 않으며 사법기관의 판단을 대신하지 않습니다. 인명은 가명으로 처리했고 사실의 세부는 공식 발표와 법원 판단을 따릅니다. 이 페이지는 법률 자문이 아니며 어느 당사자에 대한 평가도 아닙니다.</p>
-      <p>본인이나 주변 사람이 교내 괴롭힘을 겪고 있다면 먼저 경찰에 신고하고 증거를 보존하며 학교와 보호자의 공식 개입을 요청하세요. 이 페이지에 정리된 공개 정보는 참고용이며 전문 법률 상담을 대체하지 않습니다.</p>
-      <div class="about-meta">
-        <span>최종 업데이트: 2026-12-19</span>
-        <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">운영자의 다른 프로젝트</a>
-        <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">사이트 홈</a>
+    <div class="wrap">
+      <h2>사이트 소개</h2>
+      <div class="about-card">
+        <p>공개 보도된 사건을 '개요 — 연표 — 원출처 — 관련 소재' 네 부분으로 정리한 단일 페이지입니다. 처음 접하는 사람이 경과를 빠르게 이해하고, 세부를 확인하려는 사람이 다시 찾아볼 수 있게 했습니다.</p>
+        <p>내용은 공개된 짧은 영상 캡션과 공개 보도를 바탕으로 합니다. 원본 영상을 재업로드하지 않으며 사법기관의 판단을 대신하지 않습니다. 인명은 가명으로 처리했고 사실의 세부는 공식 발표와 법원 판단을 따릅니다. 이 페이지는 법률 자문이 아니며 어느 당사자에 대한 평가도 아닙니다.</p>
+        <p>본인이나 주변 사람이 교내 괴롭힘을 겪고 있다면 먼저 경찰에 신고하고 증거를 보존하며 학교와 보호자의 공식 개입을 요청하세요. 이 페이지에 정리된 공개 정보는 참고용이며 전문 법률 상담을 대체하지 않습니다.</p>
+        <div class="about-meta">
+          <span>최종 업데이트: 2026-12-19</span>
+          <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">운영자의 다른 프로젝트</a>
+          <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">사이트 홈</a>
+        </div>
       </div>
     </div>
   </section>
@@ -488,7 +494,7 @@
   <!-- FLN-CARDS:START -->
 
 <style id="friend-links-cards">
-#friend-links{max-width:1000px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links{max-width:var(--shell-w);margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
 #friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
 #friend-links .src-btn{display:inline-block;margin:0 0 14px;padding:7px 15px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;text-decoration:none;transition:.18s}
 #friend-links .src-btn:hover{background:#d1fae5;transform:translateY(-1px)}
@@ -505,6 +511,7 @@
 #friend-links .fl-cat:first-of-type{margin-top:0}
 #friend-links .fl-cat em{font-style:normal;color:#94a3b8;font-size:11px;font-weight:600;margin-left:6px}
 #friend-links .fl-cat:target{background:#ecfdf5;border-left-color:#059669}
+@media (max-width:600px){body #friend-links{padding-left:16px;padding-right:16px}}
 #friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
 #friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
 #friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}

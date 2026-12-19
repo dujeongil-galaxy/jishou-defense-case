@@ -130,17 +130,19 @@
     font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     background:var(--paper);color:var(--ink);line-height:1.75;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+  /* ===== 统一内容列：导航与正文共用同一居中容器 ===== */
+  :root{--shell-w:1140px;--shell-p:clamp(20px,3vw,40px);}
+  .wrap{max-width:var(--shell-w);margin:0 auto;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
-  /* ===== 顶部导航（sticky；宽屏脱离 760px 正文栏，通栏铺开） ===== */
+  /* ===== 顶部导航（sticky；与正文共用同一居中内容列，不通栏） ===== */
   .topnav{
     position:sticky;top:0;z-index:50;
     background:var(--paper);border-bottom:1px solid var(--line);
   }
   .nav-inner{
     display:flex;align-items:center;gap:28px;
-    width:100%;max-width:none;margin:0;
-    padding:14px clamp(20px,3.2vw,56px);
+    width:100%;max-width:var(--shell-w);margin:0 auto;
+    padding:14px var(--shell-p);
   }
   .brand{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;}
   .brand span{color:var(--accent);}
@@ -240,10 +242,10 @@
   .about-meta a:hover{border-color:var(--accent);color:var(--accent);}
 
   /* ===== 友链区块：与正文同宽居中 ===== */
-  body #friend-links{max-width:800px;margin:8px auto 16px;padding-left:20px;padding-right:20px;}
+  body #friend-links{max-width:var(--shell-w);margin:8px auto 16px;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
 
-  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤720px）折叠为下拉 ===== */
+  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤900px）折叠为下拉 ===== */
   .lang-switch{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
   .lang-switch::before{content:"";width:1px;height:14px;background:var(--line);}
   .lang-btn{display:none;}
@@ -450,37 +452,41 @@
   </div>
 </section>
   <section id="faq">
-    <h2>常见问题</h2>
-    <div class="faq-list">
-      <div class="faq-item">
-        <h3>小蒋为什么被认定为正当防卫？</h3>
-        <p>按公开报道，他是在厕所内被十余人围堵、持续殴打的情况下持刀反击，侵害正在进行且双方力量对比悬殊，反击目的是制止不法侵害；检察机关最终认定其行为属正当防卫，不负刑事责任，法院宣告无罪。</p>
-      </div>
-      <div class="faq-item">
-        <h3>被羁押 336 天后无罪，后续有赔偿吗？</h3>
-        <p>本页只整理公开报道可见的信息：无罪宣判与检察院致歉公告。是否申请国家赔偿、赔偿金额等细节，公开渠道未见权威通报，本页不作推测，以官方发布为准。</p>
-      </div>
-      <div class="faq-item">
-        <h3>校园霸凌受害者当下应该怎么取证和维权？</h3>
-        <p>公开信息里反复出现的做法是：第一时间报警并留存接报记录、及时就医验伤保留病历、保存监控与聊天记录、把向学校反映的过程书面留痕，需要时申请法律援助。具体到个案请咨询专业律师。</p>
-      </div>
-      <div class="faq-item">
-        <h3>页面里的《Evil School》是什么游戏？</h3>
-        <p>是一款反霸凌题材的真人影像（FMV）互动叙事游戏，2026 年 8 月 13 日发行、支持简体中文，与本页记录的这起真实案件没有隶属或改编关系，仅作题材相关推荐。</p>
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>小蒋为什么被认定为正当防卫？</h3>
+          <p>按公开报道，他是在厕所内被十余人围堵、持续殴打的情况下持刀反击，侵害正在进行且双方力量对比悬殊，反击目的是制止不法侵害；检察机关最终认定其行为属正当防卫，不负刑事责任，法院宣告无罪。</p>
+        </div>
+        <div class="faq-item">
+          <h3>被羁押 336 天后无罪，后续有赔偿吗？</h3>
+          <p>本页只整理公开报道可见的信息：无罪宣判与检察院致歉公告。是否申请国家赔偿、赔偿金额等细节，公开渠道未见权威通报，本页不作推测，以官方发布为准。</p>
+        </div>
+        <div class="faq-item">
+          <h3>校园霸凌受害者当下应该怎么取证和维权？</h3>
+          <p>公开信息里反复出现的做法是：第一时间报警并留存接报记录、及时就医验伤保留病历、保存监控与聊天记录、把向学校反映的过程书面留痕，需要时申请法律援助。具体到个案请咨询专业律师。</p>
+        </div>
+        <div class="faq-item">
+          <h3>页面里的《Evil School》是什么游戏？</h3>
+          <p>是一款反霸凌题材的真人影像（FMV）互动叙事游戏，2026 年 8 月 13 日发行、支持简体中文，与本页记录的这起真实案件没有隶属或改编关系，仅作题材相关推荐。</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="about">
-    <h2>关于本站</h2>
-    <div class="about-card">
-      <p>这是一个单页记录站，把一起公开报道过的案件按「概要 — 时间线 — 原始出处 — 相关题材」四段整理清楚，方便第一次听说这件事的人快速看懂来龙去脉，也方便回头核对细节。</p>
-      <p>内容来源为公开短视频分享文案与公开报道，不搬运原视频、不代替司法机关定性；涉及人名已做化名处理，事实细节以官方通报与法院裁判为准。本页不构成法律意见，也不代表对任何一方的评价。</p>
-      <p>如果你或身边的人正在经历校园霸凌，请优先报警、保留证据并寻求学校与监护人的正式介入；本页整理的公开做法可作为参考，但不替代专业法律咨询。</p>
-      <div class="about-meta">
-        <span>最后更新：2026-12-19</span>
-        <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">站长其他项目</a>
-        <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">站点首页</a>
+    <div class="wrap">
+      <h2>关于本站</h2>
+      <div class="about-card">
+        <p>这是一个单页记录站，把一起公开报道过的案件按「概要 — 时间线 — 原始出处 — 相关题材」四段整理清楚，方便第一次听说这件事的人快速看懂来龙去脉，也方便回头核对细节。</p>
+        <p>内容来源为公开短视频分享文案与公开报道，不搬运原视频、不代替司法机关定性；涉及人名已做化名处理，事实细节以官方通报与法院裁判为准。本页不构成法律意见，也不代表对任何一方的评价。</p>
+        <p>如果你或身边的人正在经历校园霸凌，请优先报警、保留证据并寻求学校与监护人的正式介入；本页整理的公开做法可作为参考，但不替代专业法律咨询。</p>
+        <div class="about-meta">
+          <span>最后更新：2026-12-19</span>
+          <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">站长其他项目</a>
+          <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">站点首页</a>
+        </div>
       </div>
     </div>
   </section>
@@ -488,7 +494,7 @@
   <!-- FLN-CARDS:START -->
 
 <style id="friend-links-cards">
-#friend-links{max-width:1000px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links{max-width:var(--shell-w);margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
 #friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
 #friend-links .src-btn{display:inline-block;margin:0 0 14px;padding:7px 15px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;text-decoration:none;transition:.18s}
 #friend-links .src-btn:hover{background:#d1fae5;transform:translateY(-1px)}
@@ -505,6 +511,7 @@
 #friend-links .fl-cat:first-of-type{margin-top:0}
 #friend-links .fl-cat em{font-style:normal;color:#94a3b8;font-size:11px;font-weight:600;margin-left:6px}
 #friend-links .fl-cat:target{background:#ecfdf5;border-left-color:#059669}
+@media (max-width:600px){body #friend-links{padding-left:16px;padding-right:16px}}
 #friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
 #friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
 #friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}

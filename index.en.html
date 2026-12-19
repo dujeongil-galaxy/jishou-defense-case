@@ -130,17 +130,19 @@
     font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     background:var(--paper);color:var(--ink);line-height:1.75;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+  /* ===== 统一内容列：导航与正文共用同一居中容器 ===== */
+  :root{--shell-w:1140px;--shell-p:clamp(20px,3vw,40px);}
+  .wrap{max-width:var(--shell-w);margin:0 auto;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
-  /* ===== 顶部导航（sticky；宽屏脱离 760px 正文栏，通栏铺开） ===== */
+  /* ===== 顶部导航（sticky；与正文共用同一居中内容列，不通栏） ===== */
   .topnav{
     position:sticky;top:0;z-index:50;
     background:var(--paper);border-bottom:1px solid var(--line);
   }
   .nav-inner{
     display:flex;align-items:center;gap:28px;
-    width:100%;max-width:none;margin:0;
-    padding:14px clamp(20px,3.2vw,56px);
+    width:100%;max-width:var(--shell-w);margin:0 auto;
+    padding:14px var(--shell-p);
   }
   .brand{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;}
   .brand span{color:var(--accent);}
@@ -240,10 +242,10 @@
   .about-meta a:hover{border-color:var(--accent);color:var(--accent);}
 
   /* ===== 友链区块：与正文同宽居中 ===== */
-  body #friend-links{max-width:800px;margin:8px auto 16px;padding-left:20px;padding-right:20px;}
+  body #friend-links{max-width:var(--shell-w);margin:8px auto 16px;padding-left:var(--shell-p);padding-right:var(--shell-p);}
 
 
-  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤720px）折叠为下拉 ===== */
+  /* ===== 语言切换：宽屏为四个行内文字链接，仅窄屏（≤900px）折叠为下拉 ===== */
   .lang-switch{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
   .lang-switch::before{content:"";width:1px;height:14px;background:var(--line);}
   .lang-btn{display:none;}
@@ -450,37 +452,41 @@
   </div>
 </section>
   <section id="faq">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-list">
-      <div class="faq-item">
-        <h3>Why was Xiao Jiang found to have acted in self-defense?</h3>
-        <p>According to public reports, he was cornered by more than ten people in a restroom and beaten continuously when he fought back with a knife. The infringement was ongoing, the balance of force was extremely uneven, and his purpose was to stop unlawful infringement; the procuratorate ultimately found his act to be self-defense, so he bore no criminal responsibility and the court acquitted him.</p>
-      </div>
-      <div class="faq-item">
-        <h3>He was cleared after 336 days in custody. Was there any compensation later?</h3>
-        <p>This page only collects what is visible in public reports: the acquittal and the procuratorate's apology notice. Whether state compensation was claimed and how much was awarded have not been confirmed through authoritative public channels; this page does not speculate and follows official releases.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How should victims of campus bullying gather evidence and defend their rights?</h3>
-        <p>The steps that recur in public guidance are: call the police immediately and keep the record of the report, seek a medical examination and keep the records, preserve surveillance footage and chat logs, keep written records of everything reported to the school, and apply for legal aid when needed. For a specific case, consult a professional lawyer.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is the game Evil School shown on this page?</h3>
-        <p>It is a live-action (FMV) interactive narrative game about anti-bullying, released on 13 August 2026 with Simplified Chinese support. It is not affiliated with and not an adaptation of the real case recorded here; it is recommended only because the subject matter is related.</p>
+    <div class="wrap">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why was Xiao Jiang found to have acted in self-defense?</h3>
+          <p>According to public reports, he was cornered by more than ten people in a restroom and beaten continuously when he fought back with a knife. The infringement was ongoing, the balance of force was extremely uneven, and his purpose was to stop unlawful infringement; the procuratorate ultimately found his act to be self-defense, so he bore no criminal responsibility and the court acquitted him.</p>
+        </div>
+        <div class="faq-item">
+          <h3>He was cleared after 336 days in custody. Was there any compensation later?</h3>
+          <p>This page only collects what is visible in public reports: the acquittal and the procuratorate's apology notice. Whether state compensation was claimed and how much was awarded have not been confirmed through authoritative public channels; this page does not speculate and follows official releases.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How should victims of campus bullying gather evidence and defend their rights?</h3>
+          <p>The steps that recur in public guidance are: call the police immediately and keep the record of the report, seek a medical examination and keep the records, preserve surveillance footage and chat logs, keep written records of everything reported to the school, and apply for legal aid when needed. For a specific case, consult a professional lawyer.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the game Evil School shown on this page?</h3>
+          <p>It is a live-action (FMV) interactive narrative game about anti-bullying, released on 13 August 2026 with Simplified Chinese support. It is not affiliated with and not an adaptation of the real case recorded here; it is recommended only because the subject matter is related.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="about">
-    <h2>About This Site</h2>
-    <div class="about-card">
-      <p>This is a single-page record that lays out a publicly reported case in four parts — overview, timeline, original source, related media — so that anyone hearing about it for the first time can quickly grasp what happened, and anyone coming back can check the details.</p>
-      <p>The content is based on a publicly shared short-video caption and public reports. No original video is re-hosted, and this page does not replace any judicial finding. Names are pseudonymised; factual details follow official notices and court rulings. This page is not legal advice and expresses no judgement on any party.</p>
-      <p>If you or someone close to you is experiencing campus bullying, please call the police first, preserve evidence and seek formal involvement from the school and guardians. The public guidance collected here is for reference only and does not replace professional legal advice.</p>
-      <div class="about-meta">
-        <span>Last updated: 2026-12-19</span>
-        <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">More projects by the author</a>
-        <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">Site home</a>
+    <div class="wrap">
+      <h2>About This Site</h2>
+      <div class="about-card">
+        <p>This is a single-page record that lays out a publicly reported case in four parts — overview, timeline, original source, related media — so that anyone hearing about it for the first time can quickly grasp what happened, and anyone coming back can check the details.</p>
+        <p>The content is based on a publicly shared short-video caption and public reports. No original video is re-hosted, and this page does not replace any judicial finding. Names are pseudonymised; factual details follow official notices and court rulings. This page is not legal advice and expresses no judgement on any party.</p>
+        <p>If you or someone close to you is experiencing campus bullying, please call the police first, preserve evidence and seek formal involvement from the school and guardians. The public guidance collected here is for reference only and does not replace professional legal advice.</p>
+        <div class="about-meta">
+          <span>Last updated: 2026-12-19</span>
+          <a href="https://github.com/dujeongil-galaxy" target="_blank" rel="noopener">More projects by the author</a>
+          <a href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener">Site home</a>
+        </div>
       </div>
     </div>
   </section>
@@ -488,7 +494,7 @@
   <!-- FLN-CARDS:START -->
 
 <style id="friend-links-cards">
-#friend-links{max-width:1000px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links{max-width:var(--shell-w);margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
 #friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
 #friend-links .src-btn{display:inline-block;margin:0 0 14px;padding:7px 15px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;text-decoration:none;transition:.18s}
 #friend-links .src-btn:hover{background:#d1fae5;transform:translateY(-1px)}
@@ -505,6 +511,7 @@
 #friend-links .fl-cat:first-of-type{margin-top:0}
 #friend-links .fl-cat em{font-style:normal;color:#94a3b8;font-size:11px;font-weight:600;margin-left:6px}
 #friend-links .fl-cat:target{background:#ecfdf5;border-left-color:#059669}
+@media (max-width:600px){body #friend-links{padding-left:16px;padding-right:16px}}
 #friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
 #friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
 #friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}
