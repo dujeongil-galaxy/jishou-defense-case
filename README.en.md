@@ -10,8 +10,11 @@ This site condenses the story into one readable page: a summary first, then a ch
 
 ## Read online
 
-- Site: https://dujeongil-galaxy.github.io/jishou-defense-case/
-- Repository: https://github.com/dujeongil-galaxy/jishou-defense-case
+- 中文: https://dujeongil-galaxy.github.io/jishou-defense-case/
+- English: https://dujeongil-galaxy.github.io/jishou-defense-case/index.en.html
+- 日本語: https://dujeongil-galaxy.github.io/jishou-defense-case/index.ja.html
+- 한국어: https://dujeongil-galaxy.github.io/jishou-defense-case/index.ko.html
+- Repository (the 源码 button in the top bar links here): https://github.com/dujeongil-galaxy/jishou-defense-case
 
 ## What is on the page
 
@@ -23,6 +26,7 @@ This site condenses the story into one readable page: a summary first, then a ch
 | Related game | An anti-bullying live-action narrative game, Evil School, with a store link |
 | FAQ | How self-defense is established, later compensation, collecting evidence, and how the game relates |
 | About | Source policy, disclaimer, and site entry points |
+| Languages | The same page in Chinese, English, Japanese and Korean, switchable from the top bar |
 
 ## Sources and disclaimer
 
@@ -32,6 +36,9 @@ Facts come from public reporting and publicly shared video captions; names are p
 
 ```text
 index.html    the single page (SEO metadata, structured data, friend links)
+index.en.html English version (same structure, hreflang cross-links)
+index.ja.html Japanese version
+index.ko.html Korean version
 assets/       cover image and other static assets
 favicon.svg   site icon
 robots.txt    crawling rules

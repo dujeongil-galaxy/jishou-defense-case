@@ -10,8 +10,11 @@
 
 ## 在线访问
 
-- 站点：https://dujeongil-galaxy.github.io/jishou-defense-case/
-- 仓库：https://github.com/dujeongil-galaxy/jishou-defense-case
+- 中文：https://dujeongil-galaxy.github.io/jishou-defense-case/
+- English：https://dujeongil-galaxy.github.io/jishou-defense-case/index.en.html
+- 日本語：https://dujeongil-galaxy.github.io/jishou-defense-case/index.ja.html
+- 한국어：https://dujeongil-galaxy.github.io/jishou-defense-case/index.ko.html
+- 仓库（页面顶部「源码」按钮直达）：https://github.com/dujeongil-galaxy/jishou-defense-case
 
 ## 页面内容
 
@@ -23,6 +26,7 @@
 | 相关游戏 | 反霸凌题材真人影像游戏《Evil School》的介绍与商店入口 |
 | 常见问题 | 正当防卫如何认定、后续赔偿、取证维权、游戏与本事件的关系 |
 | 关于本站 | 资料口径、免责说明、站点入口 |
+| 语言版本 | 同一页面的中文、英、日、韩四个版本，页面顶部可互相切换 |
 
 ## 内容来源与免责
 
@@ -32,6 +36,9 @@
 
 ```text
 index.html    单页正文（含 SEO 元信息、结构化数据、友链区块）
+index.en.html 英文版单页（与中文页同结构，含 hreflang 互链）
+index.ja.html 日文版单页
+index.ko.html 韩文版单页
 assets/       封面图等静态资源
 favicon.svg   站点图标
 robots.txt    抓取规则

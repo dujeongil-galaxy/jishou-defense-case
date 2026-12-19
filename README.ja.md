@@ -10,8 +10,11 @@
 
 ## オンラインで見る
 
-- サイト：https://dujeongil-galaxy.github.io/jishou-defense-case/
-- リポジトリ：https://github.com/dujeongil-galaxy/jishou-defense-case
+- 中文：https://dujeongil-galaxy.github.io/jishou-defense-case/
+- English：https://dujeongil-galaxy.github.io/jishou-defense-case/index.en.html
+- 日本語：https://dujeongil-galaxy.github.io/jishou-defense-case/index.ja.html
+- 한국어：https://dujeongil-galaxy.github.io/jishou-defense-case/index.ko.html
+- リポジトリ（上部の「源码」ボタンの遷移先）：https://github.com/dujeongil-galaxy/jishou-defense-case
 
 ## ページの内容
 
@@ -23,6 +26,7 @@
 | 関連ゲーム | いじめ対策を題材にした実写映像ゲーム『Evil School』の紹介とストア入口 |
 | よくある質問 | 正当防衛の認定、その後の賠償、証拠の残し方、ゲームとの関係 |
 | このサイトについて | 資料の扱い、免責事項、サイト入口 |
+| 言語版 | 同一ページの中国語・英語・日本語・韓国語版。上部バーで切り替え可能 |
 
 ## 出典と免責
 
@@ -32,6 +36,9 @@
 
 ```text
 index.html    1ページ本文（SEO メタ情報、構造化データ、相互リンク）
+index.en.html 英語版（同構成、hreflang 相互リンク）
+index.ja.html 日本語版
+index.ko.html 韓国語版
 assets/       カバー画像などの静的ファイル
 favicon.svg   サイトアイコン
 robots.txt    クロール規則
