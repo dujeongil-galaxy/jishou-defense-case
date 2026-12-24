@@ -2,6 +2,8 @@
 
 # Jishou Self-Defense Case · One-page Record
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 ## What this is
 
 In 2019 a junior-high student in Jishou, Hunan was cornered and beaten by more than a dozen classmates in a school restroom. He fought back with a knife and wounded three of them. After 336 days in detention he was found to have acted in self-defense and acquitted; seven years later the local procuratorate issued a public apology, and he has still not fully moved past the case.
