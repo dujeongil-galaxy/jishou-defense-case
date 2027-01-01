@@ -58,3 +58,15 @@ python -m http.server 8090 --bind 127.0.0.1
 ## 라이선스
 
 본문 요약은 출처를 밝히면 인용할 수 있다. 원본 영상과 게임 자산의 권리는 각 권리자에게 있다.
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目
